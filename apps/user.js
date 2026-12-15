@@ -358,7 +358,7 @@ export async function updCookie(e) {
 		}
 		let ck = res?.data?.token?.token
 		// let ck = res["data"]["cookie_token"];
-		e.msg = `cookie_token_v2=${ck};account_mid_v2=${stoken[item].mid}; account_id_v2=${stoken[item].stuid}; ltoken_v2=ltoken=${stoken[item].ltoken};ltmid_v2=${stoken[item].mid}; ltuid_v2=${stoken[item].uid}; account_id=${stoken[item].stuid};ltuid=${stoken[item].uid};`
+		e.msg = `cookie_token_v2=${ck};account_mid_v2=${stoken[item].mid}; account_id_v2=${stoken[item].stuid}; ltoken_v2=ltoken=${stoken[item].ltoken};ltmid_v2=${stoken[item].mid}; ltuid_v2=${stoken[item].stuid}; account_id=${stoken[item].stuid};ltuid=${stoken[item].stuid};`
 		if (isGet) {
 			sendMsg = [...sendMsg, ...[`uid:${stoken[item].uid}`, e.msg]]
 		} else {

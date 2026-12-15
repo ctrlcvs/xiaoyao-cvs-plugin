@@ -238,11 +238,84 @@ const boards = {
 	zzz: {
 		forumid: 57,
 		name: "绝区零",
+		actid: 'e202406242138391',
+		biz:'nap_cn',
+		osbiz: 'nap_global',
+		zzz_Api:'https://act-nap-api.mihoyo.com',
 		url: "https://bbs.mihoyo.com/zzz/",
 		signUrl(data, type, api) {  //预留方法方便后续迭代
 			let dataUrl = {}
+			switch (type) {
+				case "isSign":
+					dataUrl = {
+						url: `${this.zzz_Api}/event/luna/info`,
+						query: `lang=zh-cn&region=${data.region}&act_id=${this.actid}&uid=${data.game_uid}`
+					}
+					break;
+				case "sign":
+					dataUrl = {
+						url: `${this.zzz_Api}/event/luna/sign`,
+						body: {
+							region: data.region,
+							act_id: this.actid,
+							uid: data.game_uid
+						}
+					}
+					break;
+				case "home":
+					dataUrl = {
+						url: `${this.zzz_Api}/event/luna/home`,
+						query: `lang=zh-cn&act_id=${this.actid}`
+					}
+					break;
+			}
+			dataUrl['types'] = 'sign'
 			return dataUrl
 		},
+		getReferer() {
+			return ``
+		}
+	},
+	planet: {
+		forumid: 950,
+		key: 'planet',
+		biz: 'hyg_cn',
+		osbiz: 'hyg_global',
+		actid: 'e202611241658231',
+		name: '星布谷地',
+		url: "https://www.miyoushe.com/planet/",
+		signUrl(data, type, api) {
+			let dataUrl = {}
+			switch (type) {
+				case "isSign":
+					dataUrl = {
+						url: `${api}/event/luna/info`,
+						query: `region=${data.region}&act_id=${this.actid}&uid=${data.game_uid}`
+					}
+					break;
+				case "sign":
+					dataUrl = {
+						url: `${api}/event/luna/sign`,
+						body: {
+							region: data.region,
+							act_id: this.actid,
+							uid: data.game_uid
+						}
+					}
+					break;
+				case "home":
+					dataUrl = {
+						url: `${api}/event/luna/home`,
+						query: `act_id=${this.actid}`
+					}
+					break;
+			}
+			dataUrl['types'] = 'sign'
+			return dataUrl
+		},
+		getReferer() {
+			return ``
+		}
 	}
 }
 export default {

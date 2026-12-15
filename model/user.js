@@ -819,18 +819,14 @@ export default class user {
         if (data?.data) {
             let res;
             if (this.e.sk) {
-                if (this.e.sk.get('stoken').includes('v2_')) {
-                    res = await this.getData('getLtoken', { cookies: this.e.raw_message }, false)
-                    ltoken = res?.data?.ltoken
-                } else {
-                    v2Sk = await this.getData('getByStokenV2', { headers: { Cookie: this.e.raw_message } }, false)
-                }
+                let mid = this.e.sk.get('mid')
+                let stuid = this.e.sk.get('stuid')
+                ltoken = this.e.sk?.get('ltoken')
+                res = await this.getData("exchange", {token:this.e.sk.get('stoken'),mid,dstTokenType: 4 }, false)
+                let cookieToken = data.data.cookie_token||res?.data?.token?.token
                 this.e.cookie =
-                    `ltoken=${this.e.sk?.get('ltoken') || ltoken};ltuid=${this.e.sk?.get('stuid')};cookie_token=${data.data.cookie_token}; account_id=${this.e.sk?.get('stuid')};`
-                // if(this.e.sk?.get('mid')){
-                // 	this.e.cookie =
-                // 		`ltoken_v2=${this.e.sk?.get('ltoken')||ltoken};cookie_token_v2=${data.data.cookie_token}; account_mid_v2=${this.e.sk.get('mid')};ltmid_v2=${this.e.sk.get('mid')}`
-                // }
+                `cookie_token_v2=${cookieToken};account_mid_v2=${mid}; account_id_v2=${stuid}; ltoken_v2=ltoken=${ltoken};ltmid_v2=${mid}; ltuid_v2=${stuid}; account_id=${stuid};ltuid=${stuid};`
+                    // `ltoken=${this.e.sk?.get('ltoken') || ltoken};ltuid=${this.e.sk?.get('stuid')};cookie_token_v2=${data.data.cookie_token||res?.data?.token?.token}; account_id=${this.e.sk?.get('stuid')};`
             } else {
                 this.e.cookie = this.e.original_msg //发送的为cookies
                 this.cookies = `stuid=${this.e.stuid};stoken=${data?.data?.list[0].token};ltoken=${data?.data?.list[1].token}`
@@ -838,7 +834,7 @@ export default class user {
                 v2Sk = await this.getData('getByStokenV2', { headers: { Cookie: this.cookies } }, false)
             }
             let list = []
-            for (let item of ['崩坏星穹铁道', '原神']) {
+            for (let item of ['崩坏星穹铁道', '原神','绝区零']) {
                 let result = await this.getData("userGameInfo", this.getDataList(item)[0], false)
                 if (result?.retcode != 0) {
                     continue;
